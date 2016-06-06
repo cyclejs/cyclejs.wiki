@@ -1,4 +1,4 @@
-# Cycle.js 
+# [Cycle.js](http://cycle.js.org/)
 A functional and reactive JavaScript framework for cleaner code.
 
 Welcome to the Cycle.js Wiki! This is the place for the community to gather information for everyone to learn and benefit from.
