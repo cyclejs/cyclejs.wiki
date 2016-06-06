@@ -1,7 +1,3 @@
-```
-# Migrating from Rx 4 to XStream
-```
-
 ### Multicast vs Unicast 
 
 In Rx 4 streams are unicast by default, and can give you all types of issues when you're working with Cycle.
