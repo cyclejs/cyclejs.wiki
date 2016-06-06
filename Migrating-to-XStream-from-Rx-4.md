@@ -17,7 +17,7 @@ So what about `.shareReplay(1)`, well since XStream is **always** multicast, its
 | subscribe(next, error, complete) | addListener({next, error, complete}) |
 | map(x => x) | map(x => x) |
 | map(10) | mapTo(10) |
-| filter(predicate) | filter(predicate |
+| filter(predicate) | filter(predicate) |
 | take(1) | take(1) |
 | skip(1) | drop(1) |
 | last() | last() |
