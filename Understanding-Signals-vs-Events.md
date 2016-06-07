@@ -3,6 +3,8 @@ The most common analogy is comparing `age` (signal) to `birthday` (event)
 
 As we know, in CycleJS Stream library like [xstream](https://github.com/staltz/xstream) / [RxJS](https://github.com/Reactive-Extensions/RxJS) (depending on which release) is a peer dependency.
 
+The confusing part is that streams can model both Signals and Events.. so the developer needs to know and make decision to convert the stream to either a Signal or an Event stream.
+
 In Rx/xstream signal streams are represented as observables with replay/memory.
 
 Event streams are represented as observables without memory.
