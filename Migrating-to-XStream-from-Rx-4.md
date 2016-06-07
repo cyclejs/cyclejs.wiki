@@ -27,5 +27,5 @@ So what about `.shareReplay(1)`, well since XStream is **always** multicast, its
 | flatMapError(fn) | replaceError(fn) |
 | switch() | flatten() |
 | let() | compose() |
-| shareReplay(1) | rememeber() |
+| shareReplay(1) | remember() |
 | doOnNext() | debug() |
