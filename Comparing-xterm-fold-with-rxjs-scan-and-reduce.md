@@ -1,0 +1,83 @@
+#XStream v. Rxjs fold, scan and reduce
+
+## Xstream fold
+
+```typescript
+const stream$ = xs.fromArray(<Array>);
+const f = (acc, curr) => `f(${acc}, ${curr})`;
+stream$.fold(f, "i");
+```
+
+| Array | Output Stream |
+| --- | --- |
+| [] | --`i`\ |
+| [1] | --`i`--`f(i, 1)`\ |
+| [1, 2] | --`i`--`f(i, 1)`--`f(f(i, 1), 2)`\ |
+| [1,2,3] | --`i`--`f(i, 1)`--`f(f(i, 1), 2)`--`f(f(f(i, 1), 2), 3)`\  |
+
+Interesting difference is that xstream leads with the singleton initializer.
+Rxjs does not.
+
+## Rxjs 5 scan
+
+```typescript
+const stream$ = Observable.from(<Array>);
+const f = (acc, curr) => `f(${acc}, ${curr})`;
+stream$.scan(f, "i");
+```
+
+| Array | Output Stream |
+| --- | --- |
+| [] | --\ |
+| [1] | -- `f(i, 1)`\ |
+| [1, 2] | -- `f(i, 1) `-- `f(f(i, 1), 2)`\ |
+| [1,2,3] |  -- `f(i, 1)` -- `f(f(i, 1), 2)` -- `f(f(f(i, 1), 2), 3)`\ |
+
+Note that scan handles the empty input stream with an intiializer differently than reduce.
+
+## Rxjs 5 scan without initializer
+
+```typescript
+const stream$ = Observable.from(<Array>);
+const f = (acc, curr) => `f(${acc}, ${curr})`
+stream$.scan(f);
+```
+
+| Array | Output Stream |
+| --- | --- |
+| [] | --\ |
+| [1] | -- `1`\ |
+| [1, 2] | -- `1` -- `f(1, 2)`\ |
+| [1,2,3] |  -- `1` -- `f(1, 2)` -- `f(f(1, 2), 3)\ |
+
+## Rxjs 5 reduce
+
+```typescript
+const stream$ = Observable.from(<Array>);
+const f = (acc, curr) => `f(${acc}, ${curr})`
+stream$.reduce(f, "i");
+```
+
+| Array | Result** |
+| --- | --- |
+| [] | --`i`\|
+| [1] | --`f(i, 1)`\ |
+| [1, 2] | -- `f(f(i, 1), 2)` |
+| [1,2,3] |  -- `f(f(f(i, 1), 2), 3)`\ |
+
+
+## Rxjs 5 reduce without initializer
+
+```typescript
+const stream$ = Observable.from(<Array>);
+const f = (acc, curr) => `f(${acc}, ${curr})`
+stream$.reduce(f);
+```
+
+| Array | Result** |
+| --- | --- |
+| [] | --\ |
+| [1] | --`1`\ |
+| [1, 2] | -- `f(1, 2)`\ |
+| [1,2,3] |  -- `f(f(1, 2), 3)`\ |
+
