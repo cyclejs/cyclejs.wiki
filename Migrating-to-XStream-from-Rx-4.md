@@ -24,7 +24,7 @@ So what about `.shareReplay(1)`, well since XStream is **always** multicast, its
 | startWith(x) | startWith(x) |
 | takeUntil(stream) | endWhen(stream) |
 | scan(fn, seed) | fold(fn, seed) |
-| flatMapError(fn) | replaceError(fn) |
+| catch(fn) | replaceError(fn) |
 | switch() | flatten() |
 | let() | compose() |
 | shareReplay(1) | remember() |
