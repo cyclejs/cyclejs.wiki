@@ -1,6 +1,6 @@
-#XStream v. Rxjs fold, scan and reduce
+#XStream v. RxJS fold, scan and reduce
 
-## Xstream fold
+## XStream fold
 
 ```typescript
 const stream$ = xs.fromArray(<Array>);
