@@ -1,5 +1,22 @@
 #XStream v. RxJS fold, scan and reduce
 
+## Conclusions
+
+The following are identical
+
+| xstream | rxjs |
+| --- | --- |
+| xs.fold(f, i) | rxjs.startWith(i).scan(f) |
+| xs.fold(f, i).drop(1) | rxjs.scan(f,i) |
+| xs.fold(f, i).drop(1).last().replaceError(() => xs.empty()) | rxjs.reduce(f, i) |
+
+I have not yet confirmed this, but assuming that f has no side-effects, and that i is a left-identity under f.
+
+| xstream | rxjs |
+| --- | --- |
+| xs.fold(f, i).drop(1) | rxjs.scan(f) |
+| xs.fold(f, i).drop(1).last().replaceError(() => xs.empty())  | rxjs.reduce(f) |
+
 ## XStream fold
 
 ```typescript
