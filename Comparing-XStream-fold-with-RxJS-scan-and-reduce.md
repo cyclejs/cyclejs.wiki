@@ -48,10 +48,11 @@ stream$
 | Array | Output Stream |
 | --- | --- |
 | [] | --`i`\ |
-| [1] | -- `f(i, 1)`\ |
-| [1, 2] | -- `f(i, 1) `-- `f(f(i, 1), 2)`\ |
-| [1,2,3] |  -- `f(i, 1)` -- `f(f(i, 1), 2)` -- `f(f(f(i, 1), 2), 3)`\ |
+| [1] | -- `i`--`f(i, 1)`\ |
+| [1, 2] | --  `i`--`f(i, 1) `-- `f(f(i, 1), 2)`\ |
+| [1,2,3] |  -- `i`-- `f(i, 1)` -- `f(f(i, 1), 2)` -- `f(f(f(i, 1), 2), 3)`\ |
 
+Note that these results are identical to the xstream `fold`.
 
 ## Rxjs 5 scan without initializer
 
@@ -67,6 +68,8 @@ stream$.scan(f);
 | [1] | -- `1`\ |
 | [1, 2] | -- `1` -- `f(1, 2)`\ |
 | [1,2,3] |  -- `1` -- `f(1, 2)` -- `f(f(1, 2), 3)` \ |
+
+
 
 ## Rxjs 5 reduce
 
