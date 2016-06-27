@@ -35,6 +35,24 @@ stream$.scan(f, "i");
 
 Note that scan handles the empty input stream with an initializer differently than reduce.
 
+## Rxjs 5 scan with startWith and no initializer
+
+```typescript
+const stream$ = Observable.from(<Array>);
+const f = (acc, curr) => `f(${acc}, ${curr})`;
+stream$
+   .startWith("i")
+   .scan(f);
+```
+
+| Array | Output Stream |
+| --- | --- |
+| [] | --`i`\ |
+| [1] | -- `f(i, 1)`\ |
+| [1, 2] | -- `f(i, 1) `-- `f(f(i, 1), 2)`\ |
+| [1,2,3] |  -- `f(i, 1)` -- `f(f(i, 1), 2)` -- `f(f(f(i, 1), 2), 3)`\ |
+
+
 ## Rxjs 5 scan without initializer
 
 ```typescript
