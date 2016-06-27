@@ -33,7 +33,7 @@ stream$.scan(f, "i");
 | [1, 2] | -- `f(i, 1) `-- `f(f(i, 1), 2)`\ |
 | [1,2,3] |  -- `f(i, 1)` -- `f(f(i, 1), 2)` -- `f(f(f(i, 1), 2), 3)`\ |
 
-Note that scan handles the empty input stream with an intiializer differently than reduce.
+Note that scan handles the empty input stream with an initializer differently than reduce.
 
 ## Rxjs 5 scan without initializer
 
