@@ -30,3 +30,23 @@ So what about `.shareReplay(1)`, well since XStream is **always** multicast, its
 | shareReplay(1) | remember() |
 | doOnNext() | debug() |
 | combineLatest(stream1, stream2, fn) | combine(stream1, stream2).map(fn) |
+
+## Extra operators
+
+|    RX 4    |   XSTREAM¹ |
+| -----------|------------|
+| concat(stream1, stream2) | concat(stream1, stream2) |
+| debounce(60) | debounce(60) |
+| delay(60) | delay(60) |
+| distinctUntilChanged() | dropRepeats() |
+| distinctUntilChanged(isEqual) | dropRepeats(isEqual) |
+| skipUntil() | dropUntil() |
+| flatMap() | flattenConcurrently() |
+| - | flattenSequentially() |
+| fromEvent(element, eventType) | fromEvent(element, eventType) |
+| - | pairwise |
+| - | split(separatorStream) |
+| - | tween(config) |
+
+
+¹ All extra operators must be passed as an argument to `.compose()` operator. E.g.: `stream.compose(debounce(60))`
