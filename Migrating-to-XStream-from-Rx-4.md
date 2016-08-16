@@ -29,4 +29,4 @@ So what about `.shareReplay(1)`, well since XStream is **always** multicast, its
 | let() | compose() |
 | shareReplay(1) | remember() |
 | doOnNext() | debug() |
-| combineLatest(stream1, stream2, fn) | combine(fn, stream1, stream2) |
+| combineLatest(stream1, stream2, fn) | combine(stream1, stream2).map(fn) |
