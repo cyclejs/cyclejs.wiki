@@ -70,6 +70,8 @@ function that returns a Stream.
 key value pairs of strings being the key, and the values are *always* a Stream or a 
 function that returns a Stream.
 
+We purposefully avoid adding a second parameter of any kind to a Component function, as it changes the type signature, will always prefer to have predictability in amending the second parameter as a property of `Sources` instead.
+
 #### Component Subfolder Structure and Naming
 
 When creating a new Component, a new subfolder within `src/component` should be created. The name
@@ -138,7 +140,7 @@ in PascalCase, the page name `profile` and the original component name `Form` to
 
 Custom [snabbdom modules](https://github.com/paldepind/snabbdom#modules-documentation) are created in the `module/` subfolder. 
 Modules should be single purpose and are used to allow declarative and reusable usage of imperative 
-APIs that affect the DOM such as animations. As only 1 custom snabbdom module has been creating for our 
+APIs that affect the DOM such as animations. As only 1 custom snabbdom module has been created for our 
 project to date, no hard conventions have been come to. However, the current snabbdom module file is named after 
 the 3rd party module it wraps. For example: a snabbdom module that helps with animations might be 
 located in a file at `module/animations.js`.
@@ -241,11 +243,11 @@ are adding.
 ---
 
 All end to end tests are located at the top-level `e2e` folder. The tests follow the same structuring as 
-`src/page` as much as possible. Naming of files should represent the page or feature that is being tested.
+`src/page` as much as possible and as it makes sense. Naming of files should represent the page or feature that is being tested.
 
 ## Deployment Files `dist/`
 ---
-Files that do not need to be modified and need to be deployed are placed inside of the top level 
+Files that do not require a build step and need to be deployed are placed inside of the top level 
 `dist/` folder to be uploaded to staging and/or production servers.
 
 ### Credits
