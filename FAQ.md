@@ -6,7 +6,7 @@ tl;dr version
 
 There are 4 solutions:
 
-1. Manually build the dataflow, which will contain circular dependencies. Check out [this example](https://github.com/cyclejs/examples/blob/diversity/many/src/List.js)
+1. Manually build the dataflow, which will contain circular dependencies. Check out [this example](https://github.com/cyclejs/cyclejs/blob/master/examples/many/src/List.js)
 2. Global state at the top-most component (main).
 3. Use [Stanga](https://github.com/milankinen/stanga) and similars.
 4. Use [Cycle Collections](https://github.com/cyclejs/collection)
