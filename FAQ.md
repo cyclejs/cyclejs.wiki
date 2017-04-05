@@ -34,3 +34,9 @@ There's a few ways to go about managing your application state.
 ## How do we recover from errors? (e.g from HTTPSource)
 
 Look at [this issue](https://github.com/cyclejs/core/issues/233) for more info.
+
+## How to integration of third party components (from JQuery and the like)?
+
+Usually the answer is to use [snabbdom hooks](https://github.com/snabbdom/snabbdom/#hooks). If the component provides callbacks of interest, emit custom events on the vnode.elm from within the callbacks. Custom events can have any name, and can be caught through domSource.select().events().
+
+Have a look at [cyclejs-sortable](https://github.com/cyclejs-community/cyclejs-sortable) for examples for custom event use and look at [this issue](https://github.com/cyclejs/cyclejs/issues/573) for more info.
