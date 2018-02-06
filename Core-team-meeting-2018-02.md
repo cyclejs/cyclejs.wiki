@@ -24,6 +24,7 @@ Topics:
   - Motivation for callbags is basically zero overhead engine for Cycle.js internals
   - [Callbag-sample](https://github.com/staltz/callbag-sample/) paves the way for push-pull in Cycle.js
 - Visual dataflow **1:07:45**
+  - Hot-only streams required for visualization
   - Higher order streams are hard to visualize
   - @staltz: Does push-pull remove the need for many types of higher-order push streams?
   - @staltz: *Poster test*: can we print the program as a diagram on a poster, and have that static poster fully describe the program?
