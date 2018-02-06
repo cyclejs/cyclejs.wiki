@@ -2,7 +2,11 @@ Attendees: @staltz, @Widdershin, @jvanbruegge
 
 Date: 2018-02-05
 
-Recording of this call: `dat://38c3bb2ba98369d6898fc65da36effe5c8360105720f894a1d005a990223c672` viewed in either [Beaker browser](http://beakerbrowser.com/) or [Dat desktop](https://datproject.org/) or `npm i -g dat` then `dat clone dat://38c3bb2ba98369d6898fc65da36effe5c8360105720f894a1d005a990223c672`.
+Recording of this call: `dat://38c3bb2ba98369d6898fc65da36effe5c8360105720f894a1d005a990223c672` viewed in either 
+
+- [Beaker browser](http://beakerbrowser.com/)
+- [Dat desktop](https://datproject.org/)
+- `npm i -g dat` then `dat clone dat://38c3bb2ba98369d6898fc65da36effe5c8360105720f894a1d005a990223c672`
 
 Topics:
 
