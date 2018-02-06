@@ -1,0 +1,24 @@
+Attendees: @staltz, @Widdershin, @jvanbruegge
+Date: 2018-02-05
+
+Topics:
+
+- Forest lang update, by @Widdershin
+  - Usable for very simple numerical calculations
+  - Goal: usable for Helix Pi
+  - Next steps: effects system, types
+  - Similarity to Luna lang
+- Overview of PR https://github.com/cyclejs/cyclejs/pull/759 by @jvanbruegge
+  - Global event delegation
+  - namespace tree
+  - Possibilities of (intended / unintended?) transporting components out of subtrees
+- Callbags
+  - Accidentally discovered while writing https://github.com/cyclejs/experiment-plugins
+  - Motivation for callbags is basically zero overhead engine for Cycle.js internals
+  - [Callbag-sample](https://github.com/staltz/callbag-sample/) paves the way for push-pull in Cycle.js
+- Visual dataflow
+  - Higher order streams are hard to visualize
+  - @staltz: Does push-pull remove the need for many types of higher-order push streams?
+  - @staltz: *Poster test*: can we print the program as a diagram on a poster, and have that static poster fully describe the program?
+  - Differing opinions on whether or not to reduce all flatten use cases to either collections or pull collections
+  - Differing opinions on whether to support dynamic diagrams or to only have static diagrams 
