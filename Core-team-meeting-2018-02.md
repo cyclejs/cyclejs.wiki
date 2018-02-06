@@ -19,7 +19,7 @@ Topics:
   - Global event delegation
   - namespace tree
   - Possibilities of (intended / unintended?) transporting components out of subtrees
-- Callbags
+- Callbags by @staltz
   - Accidentally discovered while writing https://github.com/cyclejs/experiment-plugins
   - Motivation for callbags is basically zero overhead engine for Cycle.js internals
   - [Callbag-sample](https://github.com/staltz/callbag-sample/) paves the way for push-pull in Cycle.js
